@@ -1,0 +1,36 @@
+{
+    "ConfigVersion": 6,
+    "Checksum": "b42992bf2816f1fbb0e9d76c6173d3100e2e6558dafb833f9285e1dbfa8b37dc",
+    "DEVICE": [
+        {
+            "DeviceType": "HAILO8L",
+            "RuntimeAgent": "HAILORT",
+            "SupportedDeviceTypes": "HAILORT/HAILO8L,HAILORT/HAILO8"
+        }
+    ],
+    "PRE_PROCESS": [
+        {
+            "InputN": 1,
+            "InputPadMethod": "crop-last",
+            "InputH": 256,
+            "InputW": 256,
+            "InputC": 3,
+            "InputQuantEn": true
+        }
+    ],
+    "MODEL_PARAMETERS": [
+        {
+            "ModelPath": "yolov8n_relu6_age--256x256_quant_hailort_hailo8l_1.hef"
+        }
+    ],
+    "POST_PROCESS": [
+        {
+            "OutputPostprocessType": "Classification",
+            "OutputNumClasses": 1,
+            "LabelsPath": "labels_yolov8n_reg_relu6_age.json",
+            "RegScale": 15.666666666666666,
+            "RegOffset": 1,
+            "PythonFile": "regression.py"
+        }
+    ]
+}
